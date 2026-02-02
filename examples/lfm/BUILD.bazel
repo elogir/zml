@@ -1,0 +1,22 @@
+load("@bazel_skylib//rules:build_test.bzl", "build_test")
+load("@rules_zig//zig:defs.bzl", "zig_binary", "zig_test")
+
+zig_binary(
+    name = "lfm",
+    srcs = ["lfm.zig"],
+    main = "main.zig",
+    deps = ["//zml"],
+)
+
+build_test(
+    name = "build_test",
+    targets = [":lfm"],
+)
+
+zig_test(
+    name = "test",
+    main = "test.zig",
+    deps = [
+        "//zml",
+    ],
+)
